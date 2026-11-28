@@ -34,3 +34,6 @@
 [submodule "r3d-sys/lib/r3d"]
 	path = r3d-sys/lib/r3d
 	url = https://github.com/Bigfoot71/r3d
+[submodule "sdl-image-sys/lib/SDL_image"]
+	path = sdl-image-sys/lib/SDL_image
+	url = https://github.com/libsdl-org/SDL_image
