@@ -1,0 +1,74 @@
+(ns sdl-image-sys.example
+  (:include "SDL3/SDL.h"
+            "SDL3/SDL_main.h"
+            "SDL3_image/SDL_image.h"))
+
+(def window-width 640)
+(def window-height 480)
+
+(cpp/raw "
+namespace sdl_image_sys::example
+{
+  int jank_sdl_run(int argc, char *argv[])
+  {
+    using namespace jank::runtime;
+    auto const main_var(__rt_ctx->find_var(\"sdl-image-sys.example\", \"run-app\"));
+    return main_var.call().to_integer();
+  }
+
+  inline constexpr unsigned char jank_logo_data[]{
+  #embed \"jank-logo.png\"
+  };
+
+  inline constexpr std::size_t jank_logo_data_size{ sizeof(jank_logo_data) };
+}")
+
+(defmacro must-be-true [expr]
+  (let [first-sym (str (first expr))]
+    `(when (cpp/! ~expr)
+       (println "Failure on" ~first-sym "\nerror:" (cpp/SDL_GetError))
+       (cpp/exit 1))))
+
+(defmacro must-be-some [form]
+  (let [first-sym (str (first form))]
+    `(let [ret# ~form]
+       (when (cpp/== cpp/nullptr ret#)
+         (println "Failure on" ~first-sym "\nerror:" (cpp/SDL_GetError))
+         (cpp/exit 1))
+       ret#)))
+
+(defn run-app []
+  (cpp/SDL_SetAppMetadata "Example of sdl-image-sys" "1.0" "sdl-image-sys.example")
+
+  (must-be-true (cpp/SDL_Init cpp/SDL_INIT_VIDEO))
+
+  (let [window   (must-be-some (cpp/SDL_CreateWindow "sdl-image-sys.example" window-width window-height cpp/SDL_WINDOW_RESIZABLE))
+        renderer (must-be-some (cpp/SDL_CreateRenderer window cpp/nullptr))]
+    (cpp/SDL_SetRenderVSync renderer 1)
+
+    (let [io-stream (must-be-some (cpp/SDL_IOFromConstMem
+                                   cpp/sdl_image_sys.example.jank_logo_data
+                                   cpp/sdl_image_sys.example.jank_logo_data_size))
+          jank-logo (must-be-some (cpp/IMG_LoadTextureTyped_IO renderer io-stream true "PNG"))]
+
+      (while true
+        (let [event (cpp/SDL_Event)]
+          (while (cpp/SDL_PollEvent (cpp/& event))
+            (when (= (.-type event) cpp/SDL_EVENT_QUIT)
+              (cpp/exit 0))))
+
+        (cpp/SDL_RenderClear renderer)
+
+        (let [texture  jank-logo
+              x        (/ window-width 2)
+              y        (/ window-height 2)
+              w        (.-w texture)
+              h        (.-h texture)
+              src-rect (cpp/SDL_FRect 0.0 0.0 w h)
+              dst-rest (cpp/SDL_FRect (- x (/ w 2)) (- y (/ h 2)) w h)]
+          (cpp/SDL_RenderTexture renderer texture (cpp/& src-rect) (cpp/& dst-rest)))
+
+        (cpp/SDL_RenderPresent renderer)))))
+
+(defn -main [& _]
+  (cpp/SDL_RunApp 0 cpp/nullptr cpp/sdl_image_sys.example.jank_sdl_run cpp/nullptr))
