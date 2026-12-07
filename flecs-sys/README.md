@@ -7,7 +7,7 @@ Raw package for flecs.
 Add this project to your Leiningen `:dependencies` vector:
 
 ```clojure
-[org.jank-lang.commons/flecs-sys "2026.10-1"]
+[org.jank-lang.commons/flecs-sys "2026.12-1"]
 ```
 
 ## Example

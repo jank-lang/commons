@@ -1,4 +1,4 @@
-(defproject org.jank-lang.commons/flecs-sys "2026.10-1"
+(defproject org.jank-lang.commons/flecs-sys "2026.12-1"
   :description "Raw package for flecs."
   :url "https://github.com/jank-lang/commons"
   :license {:name "MIT"
