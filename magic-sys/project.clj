@@ -1,4 +1,4 @@
-(defproject org.jank-lang.commons/magic-sys "0.1-SNAPSHOT"
+(defproject org.jank-lang.commons/magic-sys "2026.12-1"
   :description "Raw package for magic (libmagic)."
   :url "https://github.com/jank-lang/commons"
   :license {:name "BSD-2-Clause-Darwin"

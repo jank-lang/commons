@@ -7,7 +7,7 @@ Raw package for magic (libmagic).
 Add this project to your Leiningen `:dependencies` vector:
 
 ```clojure
-[org.jank-lang.commons/magic-sys "0.1-SNAPSHOT"]
+[org.jank-lang.commons/magic-sys "2026.12-1"]
 ```
 
 ## Example
