@@ -37,3 +37,6 @@
 [submodule "sdl-image-sys/lib/SDL_image"]
 	path = sdl-image-sys/lib/SDL_image
 	url = https://github.com/libsdl-org/SDL_image
+[submodule "flecs-sys/lib/flecs"]
+	path = flecs-sys/lib/flecs
+	url = https://github.com/SanderMertens/flecs
